@@ -45,13 +45,26 @@
 
     .nav-logo {
       display: flex; align-items: center; gap: .5rem;
-      font-weight: 800; font-size: 2.1rem;
-      letter-spacing: .04em; color: var(--text);
+      color: var(--text);
       text-decoration: none; cursor: pointer;
       flex-shrink: 0;
     }
-    .nav-logo span { color: var(--accent); }
-    .nav-logo-icon { height: 1.25em; width: auto; display: block; }
+    .nav-logo-icon {
+      height: 1.9em; width: 1.9em; display: block;
+      object-fit: cover; border-radius: 6px;
+    }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .nav-logo-title {
+      font-weight: 800; font-size: 2.1rem;
+      letter-spacing: .04em;
+    }
+    .nav-logo-title .accent { color: var(--accent); }
+    .nav-logo-tagline {
+      font-size: .6rem; font-weight: 600; letter-spacing: .02em;
+      color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 46vw;
+    }
 
     .nav-links { display: flex; gap: 1.8rem; list-style: none; }
     .nav-links a {
@@ -133,12 +146,26 @@
     .hero-inner { max-width: 580px; }
 
     .hero-photo {
+      position: relative;
       flex-shrink: 0;
       display: flex;
       flex-direction: row;
       align-items: flex-end;
       justify-content: flex-end;
       gap: 1.2rem;
+    }
+
+    .hero-photo-bg {
+      position: absolute;
+      z-index: 0;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 28px;
+      opacity: .16;
+      filter: blur(.5px) saturate(.85);
+      pointer-events: none;
     }
 
     @keyframes fadeInUp {
@@ -151,13 +178,17 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-photo img {
+    .hero-photo-main {
+      position: relative;
+      z-index: 1;
       width: clamp(264px, 26.4vw, 408px);
       object-fit: contain;
       filter: drop-shadow(0 20px 40px rgba(255,127,80,.18));
-      animation: fadeInUp 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 1s;
+      animation: fadeInUp 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
     }
+
+    .hero-btns { position: relative; z-index: 1; }
 
 
     .hero-tag {
@@ -172,20 +203,20 @@
     .hero-inner h1 {
       font-size: clamp(2.6rem, 6vw, 4.4rem);
       font-weight: 800; line-height: 1.1; margin-bottom: 1.2rem;
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
     }
     .hero-inner h1 span { color: var(--accent); }
 
     .hero-sub {
       font-size: 2.8665rem; font-weight: 800; color: #2DD4BF;
       margin-bottom: 2.4rem; max-width: 620px;
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
     }
 
     .hero-pills {
       display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.6rem;
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 2s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.7s;
     }
     .pill {
       border: 1px solid var(--border); color: var(--accent);
@@ -214,12 +245,12 @@
       padding-bottom: 12px;
     }
     .hero-btns .btn:first-child {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 3s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 1.0s;
     }
     .hero-btns .btn:last-child {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 4s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 1.3s;
     }
     .hero-btns .btn {
       text-align: center;
@@ -248,106 +279,114 @@
     }
     /* ── QUIEN ANIMATIONS ── */
     #page-quien.active .page-header {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
     }
     #page-quien.active .quien-text {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 1s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
     }
     #page-quien.active .aptitud-item:nth-child(1),
     #page-quien.active .quien-side-img img {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 2s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.7s;
     }
     #page-quien.active .aptitud-item:nth-child(2) {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 3s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 1.0s;
     }
     #page-quien.active .aptitud-item:nth-child(3) {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 4s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 1.3s;
     }
     #page-quien.active .aptitud-item:nth-child(4) {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 5s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 1.7s;
     }
     #page-quien.active .aptitud-item:nth-child(5) {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 6s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 2.0s;
     }
 
     /* ── FORMACION (dentro de ¿QUIÉN SOY?) ANIMATIONS ── */
     #page-quien.active .formacion-subtitle {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 7s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 2.3s;
     }
     #page-quien.active .edu-card:nth-child(1) {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 8s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 2.7s;
     }
     #page-quien.active .edu-card:nth-child(2) {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 9s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 3.0s;
     }
     #page-quien.active .edu-card:nth-child(3) {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 10s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 3.3s;
     }
     #page-quien.active .formacion-side-img img {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 11s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 3.7s;
     }
 
     /* ── EXPERIENCIA (dentro de ¿QUIÉN SOY?) ANIMATIONS ── */
     #page-quien.active .experiencia-subtitle {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 12s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 4.0s;
     }
-    #page-quien.active .timeline-item:nth-child(1) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 13s; }
-    #page-quien.active .timeline-item:nth-child(2) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 14s; }
-    #page-quien.active .timeline-item:nth-child(3) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 15s; }
-    #page-quien.active .timeline-item:nth-child(4) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 16s; }
-    #page-quien.active .timeline-item:nth-child(5) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 17s; }
-    #page-quien.active .timeline-item:nth-child(6) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 18s; }
-    #page-quien.active .timeline-item:nth-child(7) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 19s; }
-    #page-quien.active .timeline-item:nth-child(8) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 20s; }
+    #page-quien.active .timeline-item:nth-child(1) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 4.3s; }
+    #page-quien.active .timeline-item:nth-child(2) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 4.7s; }
+    #page-quien.active .timeline-item:nth-child(3) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 5.0s; }
+    #page-quien.active .timeline-item:nth-child(4) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 5.3s; }
+    #page-quien.active .timeline-item:nth-child(5) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 5.7s; }
+    #page-quien.active .timeline-item:nth-child(6) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 6.0s; }
+    #page-quien.active .timeline-item:nth-child(7) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 6.3s; }
+    #page-quien.active .timeline-item:nth-child(8) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 6.7s; }
 
     /* ── TECNIFICACION ANIMATIONS ── */
     #page-tecnificacion.active .page-header {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
     }
     #page-tecnificacion.active .page-intro {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 1s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
     }
-    #page-tecnificacion.active .info-card:nth-child(1) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 2s; }
-    #page-tecnificacion.active .info-card:nth-child(2) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 3s; }
-    #page-tecnificacion.active .info-card:nth-child(3) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 4s; }
-    #page-tecnificacion.active .info-card:nth-child(4) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 5s; }
+    #page-tecnificacion.active .info-card:nth-child(1) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 0.7s; }
+    #page-tecnificacion.active .info-card:nth-child(2) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 1.0s; }
+    #page-tecnificacion.active .info-card:nth-child(3) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 1.3s; }
+    #page-tecnificacion.active .info-card:nth-child(4) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 1.7s; }
+    #page-tecnificacion.active .tecnificacion-side-img img {
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
+    }
 
     /* ── CAMPUS ANIMATIONS ── */
     #page-campus.active .page-header {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
     }
     #page-campus.active .page-intro {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 1s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
     }
-    #page-campus.active .info-card:nth-child(1) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 2s; }
-    #page-campus.active .info-card:nth-child(2) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 3s; }
-    #page-campus.active .info-card:nth-child(3) { animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both; animation-delay: 4s; }
+    #page-campus.active .info-card:nth-child(1) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 0.7s; }
+    #page-campus.active .info-card:nth-child(2) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 1.0s; }
+    #page-campus.active .info-card:nth-child(3) { animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both; animation-delay: 1.3s; }
+    #page-campus.active .campus-side-img img {
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
+    }
 
     /* ── CONTACTO ANIMATIONS ── */
     #page-contacto.active .page-header {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
     }
     #page-contacto.active .contacto-main {
-      animation: fadeInUpText 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 1s;
+      animation: fadeInUpText 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
     }
     #page-contacto.active .contacto-side-img img {
-      animation: fadeInUp 3s cubic-bezier(.22,.61,.36,1) both;
-      animation-delay: 1s;
+      animation: fadeInUp 1s cubic-bezier(.22,.61,.36,1) both;
+      animation-delay: 0.3s;
     }
 
     #page-quien .section-label,
@@ -556,6 +595,15 @@
       font-size: .72rem; font-weight: 700; letter-spacing: .08em;
       text-transform: uppercase;
     }
+    .info-card-photo.has-photo {
+      border: 1px solid var(--border);
+      padding: 0;
+    }
+    .info-card-photo.has-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+    }
     .info-card-map {
       width: 100%; height: 170px; border: 0; border-radius: 8px;
       margin-top: 1rem; display: block;
@@ -598,6 +646,60 @@
       transition: background .2s, color .2s;
     }
     .info-card-btn:hover { background: var(--accent); color: #fff; }
+
+    /* ── TECNIFICACIÓN LAYOUT ── */
+    #page-tecnificacion .content {
+      max-width: none;
+      padding: 60px 3% 80px;
+    }
+    .tecnificacion-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      align-items: start;
+    }
+    .tecnificacion-side-img {
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+    }
+    .tecnificacion-side-img img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 72vh;
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+    @media (max-width: 1024px) {
+      .tecnificacion-layout { grid-template-columns: 1fr; }
+      .tecnificacion-side-img { display: none; }
+    }
+
+    /* ── CAMPUS LAYOUT ── */
+    #page-campus .content {
+      max-width: none;
+      padding: 60px 3% 80px;
+    }
+    .campus-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      align-items: start;
+    }
+    .campus-side-img {
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+    }
+    .campus-side-img img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 72vh;
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+    @media (max-width: 1024px) {
+      .campus-layout { grid-template-columns: 1fr; }
+      .campus-side-img { display: none; }
+    }
 
     /* ── CONTACTO LAYOUT ── */
     #page-contacto .content {
@@ -680,7 +782,7 @@
         order: -1;
         margin-top: 1.2rem;
       }
-      .hero-photo img { width: clamp(180px, 40vw, 280px); }
+      .hero-photo-main { width: clamp(180px, 40vw, 280px); }
       .hero-btns { flex-direction: row; justify-content: center; margin-top: 1rem; }
       .hero-btns .btn { width: auto; }
 
@@ -709,7 +811,8 @@
       :root { --nav-h: 58px; }
 
       /* NAV LOGO */
-      .nav-logo { font-size: 1.4rem; }
+      .nav-logo-title { font-size: 1.4rem; }
+      .nav-logo-tagline { display: none; }
 
       /* HERO */
       #page-inicio { padding-top: var(--nav-h); }
@@ -771,8 +874,11 @@
 <!-- NAV -->
 <nav>
   <span class="nav-logo" onclick="navigate('inicio')">
-    <img src="logo-icon.png" alt="" class="nav-logo-icon" />
-    Nacho<span>Silva</span>
+    <img src="logo-icon.jpg" alt="" class="nav-logo-icon" />
+    <span class="nav-logo-text">
+      <span class="nav-logo-title">Canasta <span class="accent">de tres</span></span>
+      <span class="nav-logo-tagline">Desarrollo de jugadores y jugadoras de baloncesto · Basketball players development · Desenvolvemento de xogadores e xogadoras de baloncesto</span>
+    </span>
   </span>
   <ul class="nav-links" id="navLinks">
     <li><a onclick="navigate('inicio')"    data-i18n="nav.inicio"></a></li>
@@ -812,7 +918,8 @@
     </div>
   </div>
   <div class="hero-photo">
-    <img src="CELTA-Photoroom.webp" alt="Nacho Silva" />
+    <img src="portada.jpg" alt="" class="hero-photo-bg" />
+    <img src="CELTA-Photoroom.webp" alt="Nacho Silva" class="hero-photo-main" />
     <div class="hero-btns">
       <button class="btn" onclick="navigate('contacto')" data-i18n="inicio.cta"></button>
       <a href="#" onclick="generateCV();return false;" class="btn btn-teal" data-i18n="nav.descarga"></a>
@@ -1022,50 +1129,56 @@
     <p class="section-label" data-i18n="tecnificacion.label"></p>
   </div>
   <div class="content">
-    <div class="page-intro">
-      <p data-i18n="tecnificacion.p1"></p>
-    </div>
-    <div class="info-grid">
-      <div class="info-card">
-        <div class="info-card-photo">
-          <span class="info-card-photo-icon">🏟️</span>
-          <span class="info-card-photo-label" data-i18n="tecnificacion.photoPending"></span>
+    <div class="tecnificacion-layout">
+
+      <div class="tecnificacion-main">
+        <div class="page-intro">
+          <p data-i18n="tecnificacion.p1"></p>
         </div>
-        <h3 data-i18n="tecnificacion.venue1"></h3>
-        <p class="info-card-price" data-i18n="tecnificacion.price"></p>
-        <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20As%20Travesas%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón As Travesas (Vigo)"></iframe>
-        <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
-      </div>
-      <div class="info-card">
-        <div class="info-card-photo">
-          <span class="info-card-photo-icon">🏟️</span>
-          <span class="info-card-photo-label" data-i18n="tecnificacion.photoPending"></span>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-card-photo has-photo">
+              <img src="Pabellon-As-Travesas.avif" alt="Pabellón As Travesas (Vigo)" />
+            </div>
+            <h3 data-i18n="tecnificacion.venue1"></h3>
+            <p class="info-card-price" data-i18n="tecnificacion.price"></p>
+            <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20As%20Travesas%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón As Travesas (Vigo)"></iframe>
+            <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
+          </div>
+          <div class="info-card">
+            <div class="info-card-photo has-photo">
+              <img src="Pabellon-Bembibre.jpg" alt="Pabellón de Bembrive (Vigo)" />
+            </div>
+            <h3 data-i18n="tecnificacion.venue2"></h3>
+            <p class="info-card-price" data-i18n="tecnificacion.price"></p>
+            <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20de%20Bembrive%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón de Bembrive (Vigo)"></iframe>
+            <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
+          </div>
+          <div class="info-card">
+            <div class="info-card-photo has-photo">
+              <img src="Pabellon-Salceda.jpg" alt="Pabellón de Candeán" />
+            </div>
+            <h3 data-i18n="tecnificacion.venue3"></h3>
+            <p class="info-card-price" data-i18n="tecnificacion.price"></p>
+            <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20de%20Cande%C3%A1n%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón de Candeán"></iframe>
+            <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
+          </div>
+          <div class="info-card">
+            <div class="info-card-photo has-photo">
+              <img src="Pabellon-Universitario.jpg" alt="Pabellón Universitario" />
+            </div>
+            <h3 data-i18n="tecnificacion.venue4"></h3>
+            <p class="info-card-price" data-i18n="tecnificacion.price"></p>
+            <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20Universitario%2C%20Campus%20de%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón Universitario"></iframe>
+            <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
+          </div>
         </div>
-        <h3 data-i18n="tecnificacion.venue2"></h3>
-        <p class="info-card-price" data-i18n="tecnificacion.price"></p>
-        <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20de%20Bembibre%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón de Bembibre (Vigo)"></iframe>
-        <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
       </div>
-      <div class="info-card">
-        <div class="info-card-photo">
-          <span class="info-card-photo-icon">🏟️</span>
-          <span class="info-card-photo-label" data-i18n="tecnificacion.photoPending"></span>
-        </div>
-        <h3 data-i18n="tecnificacion.venue3"></h3>
-        <p class="info-card-price" data-i18n="tecnificacion.price"></p>
-        <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%2C%20Salceda%20de%20Caselas&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón de Salceda de Caselas"></iframe>
-        <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
+
+      <div class="tecnificacion-side-img">
+        <img src="Entrenamientos.jpg" alt="Jugadores de baloncesto en entrenamiento" />
       </div>
-      <div class="info-card">
-        <div class="info-card-photo">
-          <span class="info-card-photo-icon">🏟️</span>
-          <span class="info-card-photo-label" data-i18n="tecnificacion.photoPending"></span>
-        </div>
-        <h3 data-i18n="tecnificacion.venue4"></h3>
-        <p class="info-card-price" data-i18n="tecnificacion.price"></p>
-        <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20Universitario%2C%20Campus%20de%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón Universitario Campus Vigo"></iframe>
-        <button class="info-card-btn" onclick="navigate('contacto')" data-i18n="tecnificacion.cta"></button>
-      </div>
+
     </div>
   </div>
   <footer><p data-i18n="footer"></p></footer>
@@ -1078,25 +1191,44 @@
     <p class="section-label" data-i18n="campus.label"></p>
   </div>
   <div class="content">
-    <div class="page-intro">
-      <p data-i18n="campus.p1"></p>
-    </div>
-    <div class="info-grid">
-      <div class="info-card">
-        <div class="info-card-icon">🎄</div>
-        <h3 data-i18n="campus.card1.title"></h3>
-        <ul class="info-list" data-i18n-list="campus.details"></ul>
+    <div class="campus-layout">
+
+      <div class="campus-main">
+        <div class="page-intro">
+          <p data-i18n="campus.p1"></p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-card-photo has-photo">
+              <img src="Pabellon-As-Travesas.avif" alt="" />
+            </div>
+            <h3 data-i18n="campus.card1.title"></h3>
+            <ul class="info-list" data-i18n-list="campus.details"></ul>
+            <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20As%20Travesas%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón As Travesas (Vigo)"></iframe>
+          </div>
+          <div class="info-card">
+            <div class="info-card-photo has-photo">
+              <img src="Pabellon-As-Travesas.avif" alt="" />
+            </div>
+            <h3 data-i18n="campus.card2.title"></h3>
+            <ul class="info-list" data-i18n-list="campus.details"></ul>
+            <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20As%20Travesas%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón As Travesas (Vigo)"></iframe>
+          </div>
+          <div class="info-card">
+            <div class="info-card-photo has-photo">
+              <img src="Pabellon-As-Travesas.avif" alt="" />
+            </div>
+            <h3 data-i18n="campus.card3.title"></h3>
+            <ul class="info-list" data-i18n-list="campus.details"></ul>
+            <iframe class="info-card-map" src="https://www.google.com/maps?q=Pabell%C3%B3n%20As%20Travesas%2C%20Vigo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pabellón As Travesas (Vigo)"></iframe>
+          </div>
+        </div>
       </div>
-      <div class="info-card">
-        <div class="info-card-icon">🌷</div>
-        <h3 data-i18n="campus.card2.title"></h3>
-        <ul class="info-list" data-i18n-list="campus.details"></ul>
+
+      <div class="campus-side-img">
+        <img src="Campus.jpg" alt="Jugador de baloncesto lanzando a canasta" />
       </div>
-      <div class="info-card">
-        <div class="info-card-icon">☀️</div>
-        <h3 data-i18n="campus.card3.title"></h3>
-        <ul class="info-list" data-i18n-list="campus.details"></ul>
-      </div>
+
     </div>
   </div>
   <footer><p data-i18n="footer"></p></footer>
@@ -1248,18 +1380,18 @@
 
       'tecnificacion.label':       'Entrenamientos',
       'tecnificacion.h1':          'Entrenamientos',
-      'tecnificacion.p1':          'Entrenamientos individuales o en grupo reducido para el desarrollo técnico-táctico de jugadores y jugadoras.',
+      'tecnificacion.p1':          'Entrenamientos individuales o en grupo reducido para el desarrollo técnico-táctico',
       'tecnificacion.venue1':      'Pabellón As Travesas (Vigo)',
-      'tecnificacion.venue2':      'Pabellón de Bembibre (Vigo)',
-      'tecnificacion.venue3':      'Pabellón de Salceda de Caselas',
-      'tecnificacion.venue4':      'Pabellón Universitario Campus Vigo',
+      'tecnificacion.venue2':      'Pabellón de Bembrive (Vigo)',
+      'tecnificacion.venue3':      'Pabellón de Candeán',
+      'tecnificacion.venue4':      'Pabellón Universitario',
       'tecnificacion.price':       '17 €/sesión (IVA incluido)',
       'tecnificacion.photoPending': 'Foto próximamente',
       'tecnificacion.cta':         'Ver horarios y solicitar entrenamientos',
 
       'campus.label':       'Campus',
       'campus.h1':          'Campus',
-      'campus.p1':          'Campus de desarrollo técnico-táctico y de condición física con grupos reducidos.',
+      'campus.p1':          'Semanas puntuales de desarrollo técnico-táctico y de condición física con grupos reducidos.',
       'campus.card1.title': 'Campus de Navidad',
       'campus.card2.title': 'Campus de Semana Santa',
       'campus.card3.title': 'Campus de Verano',
@@ -1389,9 +1521,9 @@
       'tecnificacion.h1':          'Training',
       'tecnificacion.p1':          'Individualized training sessions available at different venues. Choose the closest one and request your training session.',
       'tecnificacion.venue1':      'As Travesas Pavilion (Vigo)',
-      'tecnificacion.venue2':      'Bembibre Pavilion (Vigo)',
-      'tecnificacion.venue3':      'Salceda de Caselas Pavilion',
-      'tecnificacion.venue4':      'University Campus Pavilion (Vigo)',
+      'tecnificacion.venue2':      'Bembrive Pavilion (Vigo)',
+      'tecnificacion.venue3':      'Candeán Pavilion',
+      'tecnificacion.venue4':      'University Pavilion',
       'tecnificacion.price':       '€17/session (VAT included)',
       'tecnificacion.photoPending': 'Photo coming soon',
       'tecnificacion.cta':         'View schedule & request training',
@@ -1490,8 +1622,8 @@
     const animSelectors = {
       inicio:      '.hero-inner h1, .hero-sub, .hero-photo img, .hero-pills, .hero-btns .btn:first-child, .hero-btns .btn:last-child',
       quien:       '.page-header, .quien-text, .aptitud-item, .quien-side-img img, .quien-subtitle, .edu-card, .formacion-side-img img, .timeline-item',
-      tecnificacion: '.page-header, .page-intro, .info-card',
-      campus:      '.page-header, .page-intro, .info-card',
+      tecnificacion: '.page-header, .page-intro, .info-card, .tecnificacion-side-img img',
+      campus:      '.page-header, .page-intro, .info-card, .campus-side-img img',
       contacto:    '.page-header, .contacto-main, .contacto-side-img img'
     };
     if (animSelectors[id]) {
