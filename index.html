@@ -57,6 +57,8 @@
     .nav-logo-title {
       font-weight: 800; font-size: 2.1rem;
       letter-spacing: .04em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 44vw;
     }
     .nav-logo-title .accent { color: var(--accent); }
     .nav-logo-tagline {
@@ -797,7 +799,10 @@
 
       /* CONTENT */
       .content { padding: 40px 5% 60px; }
-      #page-quien .content { padding: 40px 5% 60px; }
+      #page-quien .content,
+      #page-tecnificacion .content,
+      #page-campus .content,
+      #page-contacto .content { padding: 40px 5% 60px; }
 
       /* QUIEN SUBTITLES */
       .quien-subtitle { font-size: 1.6rem; }
@@ -810,8 +815,17 @@
 
       :root { --nav-h: 58px; }
 
+      /* NAV */
+      nav { padding: 0 4%; gap: .6rem; }
+      .lang-toggle { gap: .2rem; }
+      .lang-btn { padding: .3rem .4rem; gap: 0; }
+      .lang-btn-text { display: none; }
+      .hamburger { padding: 2px; }
+
       /* NAV LOGO */
-      .nav-logo-title { font-size: 1.4rem; }
+      .nav-logo { gap: .35rem; }
+      .nav-logo-icon { height: 1.6em; width: 1.6em; }
+      .nav-logo-title { font-size: 1.25rem; max-width: 40vw; }
       .nav-logo-tagline { display: none; }
 
       /* HERO */
@@ -889,11 +903,11 @@
   </ul>
   <div class="lang-toggle">
     <button class="lang-btn active" id="btn-es" onclick="setLang('es')">
-      <img src="https://flagcdn.com/20x15/es.png" alt="Español" width="20" height="15" /> ES
+      <img src="https://flagcdn.com/20x15/es.png" alt="Español" width="20" height="15" /> <span class="lang-btn-text">ES</span>
     </button>
     <span class="lang-sep">|</span>
     <button class="lang-btn" id="btn-en" onclick="setLang('en')">
-      <img src="https://flagcdn.com/20x15/gb.png" alt="English" width="20" height="15" /> EN
+      <img src="https://flagcdn.com/20x15/gb.png" alt="English" width="20" height="15" /> <span class="lang-btn-text">EN</span>
     </button>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Menú">
